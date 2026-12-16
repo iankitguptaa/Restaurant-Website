@@ -7,6 +7,8 @@ import { FiCreditCard, FiShield, FiTruck } from 'react-icons/fi';
 import toast from 'react-hot-toast';
 import axios from 'axios';
 
+const API_URL = import.meta.env.VITE_API_URL || '/api';
+
 const Checkout = () => {
   const { cart, cartTotal, clearCart } = useCart();
   const { user } = useAuth();
@@ -27,7 +29,7 @@ const Checkout = () => {
     setLoading(true);
 
     try {
-      await axios.post('/api/orders', {
+      await axios.post(`${API_URL}/orders`, {
         userId: user.id,
         total: finalTotal,
         items: cart.map((item) => ({

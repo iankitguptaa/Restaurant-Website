@@ -11,6 +11,8 @@ import toast from 'react-hot-toast';
 import { FiX, FiPlus, FiGrid, FiShoppingBag, FiList, FiTrendingUp } from 'react-icons/fi';
 import axios from 'axios';
 
+const API_URL = import.meta.env.VITE_API_URL || '/api';
+
 const AdminDashboard = () => {
   const { user } = useAuth();
   const [orders, setOrders] = useState([]);
@@ -29,7 +31,7 @@ const AdminDashboard = () => {
     let mounted = true;
     if (user?.role === 'admin') {
       axios
-        .get('/api/orders')
+        .get(`${API_URL}/orders`)
         .then((res) => {
           if (mounted) setOrders(res.data.map((o) => ({ ...o, id: o.order_id })));
         })
@@ -89,7 +91,7 @@ const AdminDashboard = () => {
     };
 
     try {
-      const response = await axios.post('/api/menu', foodItem);
+      const response = await axios.post(`${API_URL}/menu`, foodItem);
       const createdItem = {
         ...response.data,
         id: response.data.id_string || response.data.id.toString(),

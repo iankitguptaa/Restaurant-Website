@@ -6,6 +6,8 @@ import { motion } from 'framer-motion';
 import { FiCheckCircle, FiClock, FiTruck, FiHome, FiPackage } from 'react-icons/fi';
 import axios from 'axios';
 
+const API_URL = import.meta.env.VITE_API_URL || '/api';
+
 const TrackingTimeline = ({ status }) => {
   const steps = [
     { label: 'Order Placed', icon: <FiCheckCircle size={14} /> },
@@ -78,7 +80,7 @@ const Orders = () => {
     let mounted = true;
     if (user) {
       axios
-        .get(`/api/orders?userId=${user.id}`)
+        .get(`${API_URL}/orders?userId=${user.id}`)
         .then((res) => {
           if (mounted) {
             setOrders(res.data.map((o) => ({ ...o, id: o.order_id })));
