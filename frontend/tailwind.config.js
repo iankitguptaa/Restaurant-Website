@@ -9,55 +9,41 @@ export default {
     extend: {
       colors: {
         brand: {
-          DEFAULT: '#FF5E1B',
-          hover: '#E04B0E',
-          soft: '#FFF0E6',
-          peach: '#FFF5EB',
-          mint: '#E0F2F1',
-          sage: '#E8F5E9',
-          pink: '#FFEBEE',
-          lavender: '#F3E5F5',
-        },
-        cream: {
-          DEFAULT: '#FFF9F2',
-          card: '#FFFFFF',
-          dark: '#12100E',
-          'dark-card': '#1E1B18',
+          DEFAULT: '#F97316',
+          hover: '#EA580C',
+          dark: '#9A3412',
+          coral: '#F97316',
+          'coral-hover': '#EA580C',
+          cream: '#FAF7F2',
+          sand: '#F5EFE6',
+          soft: '#FFF7ED',
         },
         ink: {
-          DEFAULT: '#1F1F1F',
-          dark: '#F5F2EE',
-        },
-        body: {
-          DEFAULT: '#5E5854',
-          dark: '#B0A8A0',
-        },
-        mute: {
-          DEFAULT: '#999088',
-          dark: '#736B63',
+          DEFAULT: '#1C1917',
+          body: '#57534E',
+          mute: '#78716C',
         },
         hairline: {
-          DEFAULT: '#F0E8DF',
-          dark: '#2A2520',
-        }
+          DEFAULT: '#E6DFD3',
+          soft: '#F0EAE0',
+        },
       },
       fontFamily: {
-        sans: ['Inter', 'Geist', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'sans-serif'],
-        mono: ['Geist Mono', 'JetBrains Mono', 'ui-monospace', 'SFMono-Regular', 'Menlo', 'monospace'],
+        sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'sans-serif'],
+        serif: ['Playfair Display', 'Georgia', 'serif'],
+        mono: ['JetBrains Mono', 'ui-monospace', 'SFMono-Regular', 'Menlo', 'monospace'],
       },
       borderRadius: {
+        '2xl': '16px',
         '3xl': '24px',
-        '2xl': '20px',
-        'xl': '16px',
         'pill': '100px',
       },
       boxShadow: {
-        'warm-sm': '0 2px 8px rgba(255, 94, 27, 0.06)',
-        'warm-md': '0 4px 20px rgba(0, 0, 0, 0.05)',
-        'warm-lg': '0 10px 30px rgba(0, 0, 0, 0.08)',
-        'orange-glow': '0 8px 24px rgba(255, 94, 27, 0.25)',
-      }
+        'whisper': '0 1px 3px rgba(28, 25, 23, 0.05)',
+        'card': '0 4px 16px rgba(28, 25, 23, 0.05)',
+        'card-hover': '0 12px 28px -6px rgba(249, 115, 22, 0.16)',
+      },
     },
   },
   plugins: [],
-}
+};

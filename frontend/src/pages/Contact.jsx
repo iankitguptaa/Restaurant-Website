@@ -6,121 +6,137 @@ import toast from 'react-hot-toast';
 const Contact = () => {
   const handleSubmit = (e) => {
     e.preventDefault();
-    toast.success('Support message transmitted successfully!');
+    toast.success('Message sent! Our support team will reply soon.');
     e.target.reset();
   };
 
   return (
-    <div className="pt-20 pb-20 min-h-screen bg-[#fafafa] dark:bg-[#0a0a0a]">
-      <Helmet><title>Contact Support | BiteRoute Geist Spec</title></Helmet>
-      
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        
-        <div className="py-6 border-b border-[#ebebeb] dark:border-[#222222] mb-8 text-center max-w-xl mx-auto">
-          <span className="mono-eyebrow">COMMUNICATION // SUPPORT CHANNEL</span>
-          <h1 className="text-3xl font-bold font-sans text-[#171717] dark:text-white tracking-tight mt-1">
-            Contact Engineering Support
+    <div className="pb-20 min-h-screen bg-[#FAF7F2]">
+      <Helmet>
+        <title>Contact Support — BiteRoute</title>
+      </Helmet>
+
+      <div className="bg-gradient-to-r from-[#1C1410] via-[#7C2D12] to-[#C2410C] pt-28 pb-12 px-4 mb-10">
+        <div className="max-w-2xl mx-auto text-center">
+          <h1 className="font-serif text-3xl sm:text-4xl font-bold text-white tracking-tight">
+            Help &amp; <span className="text-[#FDBA74]">Support</span>
           </h1>
-          <p className="text-[14px] text-[#4d4d4d] dark:text-[#a1a1a1] mt-2">
-            Reach out to our customer telemetry team for inquiry response within 1 hour.
+          <p className="text-sm text-white/80 mt-2">
+            Have a question about an order or restaurant partnership? Reach out anytime.
           </p>
         </div>
+      </div>
 
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
-          
-          {/* Contact Details & Map */}
-          <motion.div 
-            initial={{ opacity: 0, y: 15 }}
+          <motion.div
+            initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
             className="lg:col-span-5 space-y-6"
           >
-            <div className="hairline-card p-6 space-y-6">
-              <span className="mono-eyebrow block pb-2 border-b border-[#ebebeb] dark:border-[#222222]">
-                HEADQUARTERS SPECS
-              </span>
+            <div className="bg-white border border-[#E6DFD3] rounded-2xl p-6 space-y-5 shadow-whisper">
+              <h2 className="font-serif text-lg font-bold text-[#1C1917] pb-3 border-b border-[#E6DFD3]">
+                Contact Details
+              </h2>
 
-              <div className="space-y-5 text-[14px]">
+              <div className="space-y-4 text-sm">
                 <div className="flex items-start gap-3">
-                  <FiMapPin className="text-[#0070f3] shrink-0 mt-1" size={18} />
+                  <div className="w-9 h-9 rounded-full bg-[#FFF7ED] text-[#F97316] flex items-center justify-center shrink-0">
+                    <FiMapPin size={16} />
+                  </div>
                   <div>
-                    <span className="font-semibold block text-[#171717] dark:text-white">Physical Location</span>
-                    <p className="text-[#4d4d4d] dark:text-[#a1a1a1] text-xs font-mono mt-0.5">
-                      Ghaziabad, Uttar Pradesh, 201002
+                    <span className="font-semibold block text-[#1C1917]">Headquarters</span>
+                    <p className="text-[#78716C] text-xs mt-0.5">
+                      Connaught Place, New Delhi, 110001
                     </p>
                   </div>
                 </div>
 
                 <div className="flex items-start gap-3">
-                  <FiPhone className="text-[#7928ca] shrink-0 mt-1" size={18} />
+                  <div className="w-9 h-9 rounded-full bg-[#FFF7ED] text-[#EA580C] flex items-center justify-center shrink-0">
+                    <FiPhone size={16} />
+                  </div>
                   <div>
-                    <span className="font-semibold block text-[#171717] dark:text-white">Telemetry Phone</span>
-                    <p className="text-[#4d4d4d] dark:text-[#a1a1a1] text-xs font-mono mt-0.5">
-                      +91 9990285721
-                    </p>
+                    <span className="font-semibold block text-[#1C1917]">Support Line</span>
+                    <p className="text-[#78716C] text-xs mt-0.5">+91 9990285721</p>
                   </div>
                 </div>
 
                 <div className="flex items-start gap-3">
-                  <FiMail className="text-[#50e3c2] shrink-0 mt-1" size={18} />
+                  <div className="w-9 h-9 rounded-full bg-[#FFF7ED] text-[#F97316] flex items-center justify-center shrink-0">
+                    <FiMail size={16} />
+                  </div>
                   <div>
-                    <span className="font-semibold block text-[#171717] dark:text-white">Official Email</span>
-                    <p className="text-[#4d4d4d] dark:text-[#a1a1a1] text-xs font-mono mt-0.5">
-                      support@BiteRoute.com
-                    </p>
+                    <span className="font-semibold block text-[#1C1917]">Email</span>
+                    <p className="text-[#78716C] text-xs mt-0.5">support@biteroute.com</p>
                   </div>
                 </div>
               </div>
             </div>
 
-            <div className="hairline-card p-2 h-64 overflow-hidden">
-              <iframe 
-                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d112028.98634860474!2d77.3486337854659!3d28.66531362796191!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x390cf1a4666d9c61%3A0xc0d718a221fdd086!2sGhaziabad%2C%20Uttar%20Pradesh%20201002!5e0!3m2!1sen!2sin!4v1703448496464!5m2!1sen!2sin" 
-                width="100%" 
-                height="100%" 
-                style={{ border: 0, borderRadius: '8px' }} 
-                allowFullScreen="" 
-                loading="lazy" 
+            <div className="bg-white border border-[#E6DFD3] rounded-2xl p-2 h-64 overflow-hidden shadow-whisper">
+              <iframe
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d224345.83923192776!2d77.06889754725782!3d28.52758200617607!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x390cfd5b347eb62d%3A0x52c2b7494e204dce!2sNew%20Delhi%2C%20Delhi!5e0!3m2!1sen!2sin!4v1703448496464!5m2!1sen!2sin"
+                width="100%"
+                height="100%"
+                style={{ border: 0, borderRadius: '12px' }}
+                allowFullScreen=""
+                loading="lazy"
                 referrerPolicy="no-referrer-when-downgrade"
-                title="Google Maps Location"
-              ></iframe>
+                title="BiteRoute Location Map"
+              />
             </div>
           </motion.div>
 
-          {/* Form */}
-          <motion.div 
-            initial={{ opacity: 0, y: 15 }}
+          <motion.div
+            initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.1 }}
+            transition={{ delay: 0.08 }}
             className="lg:col-span-7"
           >
-            <div className="hairline-card p-6 md:p-8">
-              <span className="mono-eyebrow block pb-2 border-b border-[#ebebeb] dark:border-[#222222] mb-6">
-                TRANSMIT INQUIRY FORM
-              </span>
+            <div className="bg-white border border-[#E6DFD3] rounded-2xl p-6 md:p-8 shadow-whisper">
+              <h2 className="font-serif text-lg font-bold text-[#1C1917] pb-3 border-b border-[#E6DFD3] mb-6">
+                Send Us a Message
+              </h2>
 
               <form onSubmit={handleSubmit} className="space-y-4">
                 <div>
-                  <label className="mono-eyebrow block mb-1.5">SENDER NAME</label>
-                  <input required type="text" placeholder="John Doe" className="geist-input w-full" />
+                  <label className="text-xs font-semibold text-[#57534E] block mb-1.5">
+                    Your Name
+                  </label>
+                  <input required type="text" placeholder="Sophia Miller" className="geist-input w-full" />
                 </div>
 
                 <div>
-                  <label className="mono-eyebrow block mb-1.5">EMAIL ADDRESS</label>
-                  <input required type="email" placeholder="john@example.com" className="geist-input w-full" />
+                  <label className="text-xs font-semibold text-[#57534E] block mb-1.5">
+                    Email Address
+                  </label>
+                  <input
+                    required
+                    type="email"
+                    placeholder="sophia@example.com"
+                    className="geist-input w-full"
+                  />
                 </div>
 
                 <div>
-                  <label className="mono-eyebrow block mb-1.5">MESSAGE DETAILS</label>
-                  <textarea required rows={5} placeholder="State your inquiry or feedback..." className="geist-input w-full"></textarea>
+                  <label className="text-xs font-semibold text-[#57534E] block mb-1.5">
+                    Message
+                  </label>
+                  <textarea
+                    required
+                    rows={5}
+                    placeholder="How can we help you?"
+                    className="geist-input w-full"
+                  />
                 </div>
 
-                <button type="submit" className="btn-primary-pill w-full justify-center !py-3">
-                  <FiSend size={15} /> Transmit Message
+                <button type="submit" className="btn-primary w-full justify-center !py-3">
+                  <FiSend size={15} /> Send Message
                 </button>
               </form>
             </div>
           </motion.div>
-
         </div>
       </div>
     </div>

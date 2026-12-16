@@ -16,8 +16,8 @@
 | **Frontend** | React 19 + Vite + Tailwind CSS |
 | **UI/Animation** | Framer Motion + React Icons |
 | **Backend** | Node.js + Express.js |
-| **ORM** | Sequelize |
-| **Database** | PostgreSQL (Neon) |
+| **ORM / ODM** | Mongoose |
+| **Database** | MongoDB (Atlas / Local) |
 | **Hosting** | Vercel (frontend) + Render (backend) |
 
 ## ✨ Features
@@ -38,7 +38,7 @@
 |---------|-----|
 | 🖥️ Frontend (Vercel) | [restaurant-website-zeta-ruby.vercel.app](https://restaurant-website-zeta-ruby.vercel.app) |
 | 🚀 Backend API (Render) | [restaurant-website-1-suom.onrender.com](https://restaurant-website-1-suom.onrender.com/api/restaurants) |
-| 🗄️ Database | Neon PostgreSQL |
+| 🗄️ Database | MongoDB Atlas |
 
 ## 🏃 Local Development
 
@@ -69,9 +69,9 @@ Backend runs on `http://localhost:5000`
 │   │   ├── context/   # React context (Auth, Cart, etc.)
 │   │   └── services/  # API service layer
 ├── backend/           # Express.js server
-│   ├── models/        # Sequelize models
-│   ├── database.js    # DB connection (SQLite dev / Postgres prod)
-│   └── server.js      # API routes
+│   ├── models/        # Mongoose schemas & models
+│   ├── database.js    # MongoDB connection helper
+│   └── server.js      # API routes & seeding
 └── render.yaml        # Render deployment config
 ```
 
@@ -82,9 +82,9 @@ Backend runs on `http://localhost:5000`
 VITE_API_URL=https://restaurant-website-1-suom.onrender.com/api
 ```
 
-**Backend** (Render dashboard):
+**Backend** (`backend/.env` or Render dashboard):
 ```
-DATABASE_URL=<Neon PostgreSQL connection string>
+MONGODB_URI=<MongoDB Atlas or local mongodb://127.0.0.1:27017/biteroute>
 NODE_ENV=production
 FRONTEND_URL=https://restaurant-website-zeta-ruby.vercel.app
 ```

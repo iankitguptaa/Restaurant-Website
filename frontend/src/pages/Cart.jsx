@@ -12,49 +12,54 @@ const Cart = () => {
   const [discount, setDiscount] = useState(0);
 
   const handleApplyPromo = () => {
-    if (promoCode === 'WELCOME50') {
+    const code = promoCode.trim().toUpperCase();
+    if (code === 'WELCOME20') {
+      setDiscount(cartTotal * 0.2);
+      toast.success('WELCOME20 applied (-20% off)!');
+    } else if (code === 'WELCOME50') {
       const calcDiscount = cartTotal * 0.5;
       setDiscount(Math.min(calcDiscount, 150));
-      toast.success('WELCOME50 applied (-50%)');
-    } else if (promoCode === 'CRAVE20') {
+      toast.success('WELCOME50 applied (-50% up to ₹150)');
+    } else if (code === 'CRAVE20') {
       if (cartTotal > 500) {
         setDiscount(cartTotal * 0.2);
         toast.success('CRAVE20 applied (-20%)');
       } else {
         toast.error('Minimum order of ₹500 required');
       }
-    } else if (promoCode === 'FREEDEL') {
-      if (cartTotal > 300) {
+    } else if (code === 'FREEDEL') {
+      if (cartTotal >= 299) {
         setDiscount(50);
         toast.success('Free Delivery applied');
       } else {
-        toast.error('Minimum order of ₹300 required');
+        toast.error('Minimum order of ₹299 required');
       }
     } else {
-      toast.error('Invalid promo code');
+      toast.error('Invalid promo code. Try WELCOME20 or FREEDEL');
       setDiscount(0);
     }
   };
 
   if (cart.length === 0) {
     return (
-      <div className="pt-24 pb-20 min-h-screen flex flex-col items-center justify-center bg-[#fafafa] dark:bg-[#0a0a0a] px-4">
-        <Helmet><title>Cart | BiteRoute Geist Spec</title></Helmet>
-        <motion.div 
-          initial={{ scale: 0.95, opacity: 0 }} 
+      <div className="pt-28 pb-20 min-h-[80vh] flex flex-col items-center justify-center bg-[#FAF7F2] px-4">
+        <Helmet>
+          <title>Your Cart — BiteRoute</title>
+        </Helmet>
+        <motion.div
+          initial={{ scale: 0.96, opacity: 0 }}
           animate={{ scale: 1, opacity: 1 }}
-          className="hairline-card p-12 text-center max-w-md w-full space-y-4"
+          className="bg-white border border-[#E6DFD3] rounded-3xl p-10 text-center max-w-md w-full space-y-4 shadow-whisper"
         >
-          <div className="w-16 h-16 rounded-full bg-[#f2f2f2] dark:bg-[#1a1a1a] flex items-center justify-center mx-auto text-[#8f8f8f]">
+          <div className="w-16 h-16 rounded-full bg-[#FFF7ED] flex items-center justify-center mx-auto text-[#F97316]">
             <FiShoppingBag size={28} />
           </div>
-          <span className="mono-eyebrow">ORDER MANIFEST EMPTY</span>
-          <h2 className="text-2xl font-bold font-sans text-[#171717] dark:text-white">Your cart is empty</h2>
-          <p className="text-[14px] text-[#4d4d4d] dark:text-[#a1a1a1] leading-relaxed">
-            You haven't added any culinary items to your manifest yet. Explore our catalog to get started.
+          <h1 className="font-serif text-2xl font-bold text-[#1C1917]">Your cart is empty</h1>
+          <p className="text-sm text-[#78716C] leading-relaxed">
+            You haven&apos;t added any dishes yet. Explore our partner restaurants to get started.
           </p>
-          <Link to="/menu" className="btn-primary-pill w-full justify-center">
-            Explore Menu Catalog
+          <Link to="/menu" className="btn-primary w-full justify-center">
+            Explore Menu
           </Link>
         </motion.div>
       </div>
@@ -63,65 +68,73 @@ const Cart = () => {
 
   const tax = cartTotal * 0.05;
   const deliveryFee = 50;
-  const finalTotal = cartTotal + deliveryFee + tax - discount;
+  const finalTotal = Math.max(0, cartTotal + deliveryFee + tax - discount);
 
   return (
-    <div className="pt-20 pb-20 min-h-screen bg-[#fafafa] dark:bg-[#0a0a0a]">
-      <Helmet><title>Order Cart | BiteRoute Geist Spec</title></Helmet>
-      
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        
-        {/* Header */}
-        <div className="py-6 border-b border-[#ebebeb] dark:border-[#222222] mb-8">
-          <span className="mono-eyebrow">CHECKOUT DISPATCH // STEP 01</span>
-          <h1 className="text-3xl font-bold font-sans text-[#171717] dark:text-white tracking-tight mt-1">
-            Order Manifest ({cart.reduce((acc, item) => acc + item.quantity, 0)} items)
+    <div className="pb-20 min-h-screen bg-[#FAF7F2]">
+      <Helmet>
+        <title>Your Cart — BiteRoute</title>
+      </Helmet>
+
+      <div className="bg-gradient-to-r from-[#1C1410] via-[#7C2D12] to-[#C2410C] pt-28 pb-8 px-4 mb-8">
+        <div className="max-w-7xl mx-auto">
+          <h1 className="font-serif text-2xl sm:text-3xl font-bold text-white tracking-tight">
+            Your Cart ({cart.reduce((acc, item) => acc + item.quantity, 0)} items)
           </h1>
         </div>
+      </div>
 
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
-          
-          {/* Cart Items Table List */}
           <div className="lg:col-span-8 space-y-3">
             {cart.map((item, index) => (
-              <motion.div 
+              <motion.div
                 initial={{ opacity: 0, y: 10 }}
                 animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: index * 0.05 }}
-                key={item.id} 
-                className="hairline-card p-4 flex flex-col sm:flex-row items-center gap-4"
+                transition={{ delay: index * 0.04 }}
+                key={item.id}
+                className="bg-white border border-[#E6DFD3] rounded-2xl p-4 flex flex-col sm:flex-row items-center gap-4 shadow-whisper"
               >
-                <img src={item.image} alt={item.name} className="w-20 h-20 object-cover rounded-md border border-[#ebebeb] dark:border-[#222222]" />
-                
+                <img
+                  src={item.image}
+                  alt={item.name}
+                  className="w-20 h-20 object-cover rounded-xl border border-[#E6DFD3]"
+                />
+
                 <div className="flex-grow text-center sm:text-left space-y-1">
-                  <h3 className="font-semibold text-[15px] text-[#171717] dark:text-white">{item.name}</h3>
-                  <p className="font-mono text-sm font-bold text-[#171717] dark:text-[#ededed]">
-                    ₹{item.price.toFixed(2)}
+                  <h3 className="font-bold text-[15px] text-[#1C1917]">{item.name}</h3>
+                  <p className="text-sm font-bold text-[#F97316] tabular-nums">
+                    ₹{Number(item.price).toFixed(2)}
                   </p>
                 </div>
 
-                <div className="flex items-center gap-6">
-                  <div className="flex items-center border border-[#ebebeb] dark:border-[#222222] bg-[#fafafa] dark:bg-[#1a1a1a] rounded-sm p-0.5">
-                    <button 
+                <div className="flex items-center gap-5">
+                  <div className="flex items-center border border-[#E6DFD3] bg-[#FAF7F2] rounded-xl p-1">
+                    <button
+                      type="button"
                       onClick={() => updateQuantity(item.id, -1)}
-                      className="w-7 h-7 flex items-center justify-center text-[#4d4d4d] dark:text-[#a1a1a1] hover:text-[#171717] dark:hover:text-white"
+                      className="w-7 h-7 flex items-center justify-center text-[#57534E] hover:text-[#F97316]"
                       aria-label="Decrease item quantity"
                     >
                       <FiMinus size={13} />
                     </button>
-                    <span className="w-8 text-center font-mono font-medium text-xs">{item.quantity}</span>
-                    <button 
+                    <span className="w-8 text-center font-bold text-xs tabular-nums">
+                      {item.quantity}
+                    </span>
+                    <button
+                      type="button"
                       onClick={() => updateQuantity(item.id, 1)}
-                      className="w-7 h-7 flex items-center justify-center text-[#4d4d4d] dark:text-[#a1a1a1] hover:text-[#171717] dark:hover:text-white"
+                      className="w-7 h-7 flex items-center justify-center text-[#57534E] hover:text-[#F97316]"
                       aria-label="Increase item quantity"
                     >
                       <FiPlus size={13} />
                     </button>
                   </div>
 
-                  <button 
+                  <button
+                    type="button"
                     onClick={() => removeFromCart(item.id)}
-                    className="p-2 text-[#8f8f8f] hover:text-[#ee0000] transition-colors"
+                    className="p-2 text-[#78716C] hover:text-[#EA580C] transition-colors"
                     aria-label="Remove item"
                   >
                     <FiTrash2 size={16} />
@@ -131,74 +144,72 @@ const Cart = () => {
             ))}
           </div>
 
-          {/* Order Summary Spec */}
           <div className="lg:col-span-4">
-            <motion.div 
-              initial={{ opacity: 0, y: 15 }}
+            <motion.div
+              initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
-              className="hairline-card p-6 space-y-5 sticky top-24"
+              className="bg-white border border-[#E6DFD3] rounded-2xl p-6 space-y-5 sticky top-24 shadow-whisper"
             >
-              <span className="mono-eyebrow block pb-2 border-b border-[#ebebeb] dark:border-[#222222]">
-                FINANCIAL BREAKDOWN
-              </span>
-              
+              <h2 className="font-serif text-xl font-bold text-[#1C1917] pb-3 border-b border-[#E6DFD3]">
+                Order Summary
+              </h2>
+
               <div className="space-y-2">
-                <label className="mono-eyebrow text-[11px] block">PROMO CODE</label>
+                <label className="text-xs font-semibold text-[#78716C] block uppercase tracking-wide">
+                  Promo Code (Try WELCOME20)
+                </label>
                 <div className="flex gap-2">
-                  <input 
-                    type="text" 
-                    placeholder="e.g. WELCOME50" 
+                  <input
+                    type="text"
+                    placeholder="WELCOME20"
                     value={promoCode}
-                    onChange={e => setPromoCode(e.target.value.toUpperCase())}
-                    className="geist-input flex-grow uppercase font-mono text-xs"
+                    onChange={(e) => setPromoCode(e.target.value.toUpperCase())}
+                    className="search-input flex-grow uppercase font-mono text-xs"
                   />
-                  <button 
-                    onClick={handleApplyPromo}
-                    className="btn-ghost-sm"
-                  >
-                    <FiTag size={13} /> Apply
+                  <button type="button" onClick={handleApplyPromo} className="btn-ghost-sm">
+                    <FiTag size={13} className="text-[#F97316]" /> Apply
                   </button>
                 </div>
               </div>
 
-              <div className="space-y-2.5 text-[14px] pt-2">
-                <div className="flex justify-between text-[#4d4d4d] dark:text-[#a1a1a1]">
+              <div className="space-y-2.5 text-sm pt-2 tabular-nums">
+                <div className="flex justify-between text-[#57534E]">
                   <span>Subtotal</span>
-                  <span className="font-mono text-[#171717] dark:text-white">₹{cartTotal.toFixed(2)}</span>
+                  <span className="font-semibold text-[#1C1917]">₹{cartTotal.toFixed(2)}</span>
                 </div>
-                <div className="flex justify-between text-[#4d4d4d] dark:text-[#a1a1a1]">
-                  <span>Delivery Dispatch</span>
-                  <span className="font-mono text-[#171717] dark:text-white">₹{deliveryFee.toFixed(2)}</span>
+                <div className="flex justify-between text-[#57534E]">
+                  <span>Delivery Fee</span>
+                  <span className="font-semibold text-[#1C1917]">₹{deliveryFee.toFixed(2)}</span>
                 </div>
-                <div className="flex justify-between text-[#4d4d4d] dark:text-[#a1a1a1]">
-                  <span>GST Taxes (5%)</span>
-                  <span className="font-mono text-[#171717] dark:text-white">₹{tax.toFixed(2)}</span>
+                <div className="flex justify-between text-[#57534E]">
+                  <span>Taxes (5%)</span>
+                  <span className="font-semibold text-[#1C1917]">₹{tax.toFixed(2)}</span>
                 </div>
                 {discount > 0 ? (
-                  <div className="flex justify-between text-[#50e3c2] font-mono font-medium">
-                    <span>Discount Code Applied</span>
+                  <div className="flex justify-between text-[#EA580C] font-semibold">
+                    <span>Promo Discount</span>
                     <span>-₹{discount.toFixed(2)}</span>
                   </div>
                 ) : null}
               </div>
-              
-              <div className="border-t border-[#ebebeb] dark:border-[#222222] pt-4">
-                <div className="flex justify-between text-[16px] font-bold text-[#171717] dark:text-white">
+
+              <div className="border-t border-[#E6DFD3] pt-4">
+                <div className="flex justify-between text-base font-bold text-[#1C1917] tabular-nums">
                   <span>Total Amount</span>
-                  <span className="font-mono text-xl">₹{finalTotal.toFixed(2)}</span>
+                  <span className="text-xl text-[#F97316]">₹{finalTotal.toFixed(2)}</span>
                 </div>
               </div>
 
-              <Link 
-                to="/checkout" 
+              <Link
+                to="/checkout"
                 state={{ discount }}
-                className="btn-primary-pill w-full justify-center !py-3"
+                className="btn-primary w-full justify-center !py-3"
               >
-                Proceed to Checkout <FiArrowRight size={15} />
+                <span>Proceed to Checkout</span>
+                <FiArrowRight size={15} />
               </Link>
             </motion.div>
           </div>
-
         </div>
       </div>
     </div>

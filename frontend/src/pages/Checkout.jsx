@@ -3,7 +3,7 @@ import { useNavigate, Navigate, useLocation } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
 import { useCart } from '../context/CartContext';
 import { useAuth } from '../context/AuthContext';
-import { FiCreditCard, FiCheckCircle, FiShield, FiTruck } from 'react-icons/fi';
+import { FiCreditCard, FiShield, FiTruck } from 'react-icons/fi';
 import toast from 'react-hot-toast';
 import axios from 'axios';
 
@@ -20,36 +20,48 @@ const Checkout = () => {
 
   const tax = cartTotal * 0.05;
   const deliveryFee = 50;
-  const finalTotal = cartTotal + deliveryFee + tax - discount;
+  const finalTotal = Math.max(0, cartTotal + deliveryFee + tax - discount);
 
   const handleSubmit = async (e) => {
     e.preventDefault();
     setLoading(true);
-    
+
     try {
       await axios.post('/api/orders', {
         userId: user.id,
         total: finalTotal,
-        items: cart.map(item => ({ id: item.id, name: item.name, price: item.price, quantity: item.quantity, image: item.image }))
+        items: cart.map((item) => ({
+          id: item.id,
+          name: item.name,
+          price: item.price,
+          quantity: item.quantity,
+          image: item.image,
+        })),
       });
-      
+
       clearCart();
       toast.success('Order placed successfully!');
       navigate('/orders');
-    } catch (err) {
+    } catch {
       console.warn('API order failed, using local storage fallback');
       const orders = JSON.parse(localStorage.getItem('mockOrders') || '[]');
       const newOrder = {
         order_id: `ORD-${Date.now()}`,
         userId: user.id,
         total: finalTotal,
-        items: cart.map(item => ({ id: item.id, name: item.name, price: item.price, quantity: item.quantity, image: item.image })),
+        items: cart.map((item) => ({
+          id: item.id,
+          name: item.name,
+          price: item.price,
+          quantity: item.quantity,
+          image: item.image,
+        })),
         status: 'Preparing',
-        date: new Date().toISOString()
+        date: new Date().toISOString(),
       };
       orders.push(newOrder);
       localStorage.setItem('mockOrders', JSON.stringify(orders));
-      
+
       clearCart();
       toast.success('Order placed successfully!');
       navigate('/orders');
@@ -59,106 +71,114 @@ const Checkout = () => {
   };
 
   return (
-    <div className="pt-20 pb-20 min-h-screen bg-[#fafafa] dark:bg-[#0a0a0a]">
-      <Helmet><title>Checkout | BiteRoute Geist Spec</title></Helmet>
-      
-      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-        
-        <div className="py-6 border-b border-[#ebebeb] dark:border-[#222222] mb-8 text-center">
-          <span className="mono-eyebrow">FINAL STEP // DISPATCH AUTHORIZATION</span>
-          <h1 className="text-3xl font-bold font-sans text-[#171717] dark:text-white tracking-tight mt-1">
-            Order Confirmation & Payment
+    <div className="pb-20 min-h-screen bg-[#FAF7F2]">
+      <Helmet>
+        <title>Checkout — BiteRoute</title>
+      </Helmet>
+
+      <div className="bg-gradient-to-r from-[#1C1410] via-[#7C2D12] to-[#C2410C] pt-28 pb-8 px-4 mb-8">
+        <div className="max-w-4xl mx-auto text-center">
+          <h1 className="font-serif text-2xl sm:text-3xl font-bold text-white tracking-tight">
+            Delivery &amp; Payment
           </h1>
         </div>
+      </div>
 
-        <div className="hairline-card p-6 md:p-8">
+      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="bg-white border border-[#E6DFD3] rounded-3xl p-6 md:p-8 shadow-whisper">
           <form onSubmit={handleSubmit} className="space-y-8">
-            
-            {/* Delivery Specifications */}
             <div className="space-y-4">
-              <div className="flex items-center gap-2 pb-2 border-b border-[#ebebeb] dark:border-[#222222]">
-                <FiTruck className="text-[#0070f3]" size={18} />
-                <span className="mono-eyebrow text-[#171717] dark:text-white">01. SHIPPING & TELEMETRY ADDRESS</span>
+              <div className="flex items-center gap-2 pb-2 border-b border-[#E6DFD3]">
+                <FiTruck className="text-[#F97316]" size={18} />
+                <span className="text-xs font-bold uppercase tracking-wider text-[#1C1917]">
+                  01. Delivery Details
+                </span>
               </div>
 
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <div>
-                  <label className="mono-eyebrow block mb-1.5">FULL NAME</label>
-                  <input 
-                    required 
-                    type="text" 
-                    defaultValue={user.name} 
-                    className="geist-input w-full" 
-                  />
+                  <label className="text-xs font-semibold text-[#57534E] block mb-1.5">
+                    Full Name
+                  </label>
+                  <input required type="text" defaultValue={user.name} className="geist-input w-full" />
                 </div>
                 <div>
-                  <label className="mono-eyebrow block mb-1.5">PHONE CONTACT</label>
-                  <input 
-                    required 
-                    type="tel" 
-                    defaultValue="+91 9990285721" 
-                    className="geist-input w-full font-mono" 
+                  <label className="text-xs font-semibold text-[#57534E] block mb-1.5">
+                    Phone Number
+                  </label>
+                  <input
+                    required
+                    type="tel"
+                    defaultValue="+91 9990285721"
+                    className="geist-input w-full"
                   />
                 </div>
                 <div className="md:col-span-2">
-                  <label className="mono-eyebrow block mb-1.5">DELIVERY ADDRESS</label>
-                  <textarea 
-                    required 
-                    rows={2} 
-                    defaultValue="Ghaziabad, Uttar Pradesh, 201002" 
+                  <label className="text-xs font-semibold text-[#57534E] block mb-1.5">
+                    Delivery Address
+                  </label>
+                  <textarea
+                    required
+                    rows={2}
+                    defaultValue="Connaught Place, New Delhi, 110001"
                     className="geist-input w-full"
                   />
                 </div>
               </div>
             </div>
 
-            {/* Payment Options */}
             <div className="space-y-4">
-              <div className="flex items-center gap-2 pb-2 border-b border-[#ebebeb] dark:border-[#222222]">
-                <FiCreditCard className="text-[#7928ca]" size={18} />
-                <span className="mono-eyebrow text-[#171717] dark:text-white">02. PAYMENT METHOD</span>
+              <div className="flex items-center gap-2 pb-2 border-b border-[#E6DFD3]">
+                <FiCreditCard className="text-[#F97316]" size={18} />
+                <span className="text-xs font-bold uppercase tracking-wider text-[#1C1917]">
+                  02. Payment Method
+                </span>
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <label className="border-2 border-[#171717] dark:border-white bg-white dark:bg-[#121212] p-4 rounded-xl cursor-pointer flex items-center gap-3">
-                  <input type="radio" name="payment" defaultChecked className="accent-[#171717] dark:accent-white" />
+                <label className="border-2 border-[#F97316] bg-[#FFF7ED] p-4 rounded-xl cursor-pointer flex items-center gap-3">
+                  <input type="radio" name="payment" defaultChecked className="accent-[#F97316]" />
                   <div>
-                    <span className="font-semibold text-sm block">Instant Online Payment</span>
-                    <span className="text-xs text-[#8f8f8f] font-mono">Credit/Debit, UPI, Netbanking</span>
+                    <span className="font-bold text-sm text-[#1C1917] block">
+                      Instant Online Payment
+                    </span>
+                    <span className="text-xs text-[#78716C]">UPI, Cards, Netbanking</span>
                   </div>
                 </label>
 
-                <label className="border border-[#ebebeb] dark:border-[#222222] bg-white dark:bg-[#121212] p-4 rounded-xl cursor-pointer flex items-center gap-3">
-                  <input type="radio" name="payment" className="accent-[#171717] dark:accent-white" />
+                <label className="border border-[#E6DFD3] bg-white p-4 rounded-xl cursor-pointer flex items-center gap-3 hover:border-[#F97316] transition-colors">
+                  <input type="radio" name="payment" className="accent-[#F97316]" />
                   <div>
-                    <span className="font-semibold text-sm block">Pay on Delivery</span>
-                    <span className="text-xs text-[#8f8f8f] font-mono">Cash/UPI at doorstep</span>
+                    <span className="font-bold text-sm text-[#1C1917] block">
+                      Cash on Delivery
+                    </span>
+                    <span className="text-xs text-[#78716C]">Cash or UPI at doorstep</span>
                   </div>
                 </label>
               </div>
             </div>
 
-            {/* Summary Notice */}
-            <div className="p-4 bg-[#fafafa] dark:bg-[#1a1a1a] rounded-xl border border-[#ebebeb] dark:border-[#222222] flex justify-between items-center font-mono text-sm">
-              <span className="text-[#8f8f8f]">AUTHORIZED AMOUNT TO PAY:</span>
-              <span className="text-xl font-bold text-[#171717] dark:text-white">₹{finalTotal.toFixed(2)}</span>
+            <div className="p-4 bg-[#F5EFE6] rounded-xl border border-[#E6DFD3] flex justify-between items-center text-sm tabular-nums">
+              <span className="text-[#57534E] font-medium">Total Payable Amount</span>
+              <span className="text-xl font-extrabold text-[#F97316]">
+                ₹{finalTotal.toFixed(2)}
+              </span>
             </div>
 
-            {/* Submit Button */}
-            <button 
-              type="submit" 
+            <button
+              type="submit"
               disabled={loading}
-              className="btn-primary-pill w-full justify-center !py-3.5 !text-[16px]"
+              className="btn-primary w-full justify-center !py-3.5 !text-base"
             >
               {loading ? (
-                <div className="animate-spin rounded-full h-5 w-5 border-2 border-white dark:border-[#171717] border-t-transparent"></div>
+                <div className="animate-spin rounded-full h-5 w-5 border-2 border-white border-t-transparent" />
               ) : (
                 <>
-                  <FiShield size={16} /> Authorize Order — ₹{finalTotal.toFixed(2)}
+                  <FiShield size={17} />
+                  <span>Place Order — ₹{finalTotal.toFixed(2)}</span>
                 </>
               )}
             </button>
-
           </form>
         </div>
       </div>

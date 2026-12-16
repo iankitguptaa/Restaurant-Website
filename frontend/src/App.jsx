@@ -1,4 +1,3 @@
-import { useState } from 'react';
 import { Routes, Route } from 'react-router-dom';
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
@@ -21,7 +20,7 @@ import RestaurantDetail from './pages/RestaurantDetail';
 
 function App() {
   return (
-    <div className="min-h-screen bg-[#F8F3EE] text-[#1C1C1C] flex flex-col">
+    <div className="min-h-screen bg-[#FAF7F2] text-[#1C1917] flex flex-col">
       <ScrollToTop />
       <Navbar />
       <main className="flex-grow">

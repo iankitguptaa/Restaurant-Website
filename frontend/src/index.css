@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,300;0,14..32,400;0,14..32,500;0,14..32,600;0,14..32,700;0,14..32,800;0,14..32,900;1,14..32,400&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&display=swap');
 
 @tailwind base;
 @tailwind components;
@@ -6,93 +6,88 @@
 
 @layer base {
   body {
-    @apply bg-[#F8F3EE] text-[#1C1C1C] font-sans antialiased selection:bg-[#E8232A] selection:text-white;
+    @apply bg-[#FAF7F2] text-[#1C1917] font-sans antialiased selection:bg-[#F97316] selection:text-white;
     font-family: 'Inter', sans-serif;
   }
 
-  h1, h2, h3, h4, h5, h6 {
-    @apply font-sans tracking-tight;
+  h1, h2, h3 {
+    @apply tracking-tight;
+  }
+}
+
+@layer components {
+  /* ======= CARD PRIMITIVES ======= */
+  .site-card,
+  .hairline-card,
+  .warm-card {
+    @apply bg-white border border-[#E6DFD3] rounded-2xl shadow-whisper transition-all duration-200;
+  }
+
+  .sand-card {
+    @apply bg-[#F5EFE6] border border-[#E6DFD3] rounded-3xl shadow-whisper;
+  }
+
+  .site-card-hover,
+  .warm-card-hover {
+    @apply site-card hover:shadow-card-hover hover:-translate-y-0.5;
+  }
+
+  /* ======= BUTTON PRIMITIVES ======= */
+  .btn-primary,
+  .btn-primary-pill,
+  .btn-orange-pill {
+    @apply bg-[#F97316] hover:bg-[#EA580C] text-white font-semibold text-sm rounded-xl px-5 py-2.5 transition-all duration-200 active:scale-[0.98] inline-flex items-center justify-center gap-2 shadow-sm;
+  }
+
+  .btn-coral {
+    @apply bg-[#F97316] hover:bg-[#EA580C] text-white font-semibold text-sm rounded-xl px-5 py-2.5 transition-all duration-200 active:scale-[0.98] inline-flex items-center justify-center gap-2 shadow-sm;
+  }
+
+  .btn-primary-sm,
+  .btn-orange-sm {
+    @apply bg-[#F97316] hover:bg-[#EA580C] text-white font-semibold text-xs rounded-lg px-3.5 py-2 transition-all duration-200 active:scale-[0.98] inline-flex items-center justify-center gap-1.5 shadow-sm;
+  }
+
+  .btn-primary-outline {
+    @apply bg-transparent border border-[#F97316] text-[#F97316] hover:bg-[#F97316] hover:text-white font-semibold text-sm rounded-xl px-5 py-2.5 transition-all duration-200 active:scale-[0.98] inline-flex items-center justify-center gap-2;
+  }
+
+  .btn-dark {
+    @apply bg-[#9A3412] hover:bg-[#7C2D12] text-white font-semibold text-sm rounded-xl px-5 py-2.5 transition-all duration-200 active:scale-[0.98] inline-flex items-center justify-center gap-2 shadow-sm;
+  }
+
+  .btn-ghost-sm,
+  .btn-white-pill {
+    @apply bg-white hover:bg-[#FAF7F2] text-[#1C1917] border border-[#E6DFD3] font-medium text-sm rounded-xl px-3.5 py-2 transition-all duration-200 active:scale-[0.98] inline-flex items-center justify-center gap-1.5;
+  }
+
+  /* ======= INPUT PRIMITIVES ======= */
+  .search-input,
+  .geist-input {
+    @apply bg-white border border-[#E6DFD3] text-[#1C1917] placeholder-[#8C857E] text-sm rounded-xl px-4 py-2.5 focus:outline-none focus:border-[#F97316] focus:ring-2 focus:ring-[#F97316]/15 transition-all duration-150;
+  }
+
+  /* ======= TYPOGRAPHY & BADGES ======= */
+  .section-title {
+    @apply font-serif text-2xl sm:text-3xl font-bold text-[#1C1917] tracking-tight;
+  }
+
+  .badge-orange {
+    @apply bg-[#F97316] text-white font-semibold text-xs px-2 py-0.5 rounded-md inline-flex items-center gap-1;
+  }
+
+  .badge-coral {
+    @apply bg-[#EA580C] text-white font-semibold text-xs px-2 py-0.5 rounded-md inline-flex items-center gap-1;
   }
 }
 
 @layer utilities {
-  /* ======= CARD VARIANTS ======= */
-  .site-card {
-    @apply bg-white border border-[#E8E0D8] rounded-2xl shadow-sm transition-all duration-300;
+  .hide-scrollbar::-webkit-scrollbar {
+    display: none;
   }
-
-  .site-card-hover {
-    @apply site-card hover:shadow-md hover:-translate-y-1;
-  }
-
-  /* ======= BUTTONS ======= */
-  .btn-primary {
-    @apply bg-[#E8232A] hover:bg-[#C41E24] text-white font-semibold text-sm rounded-lg px-5 py-2.5 transition-all duration-200 active:scale-95 inline-flex items-center justify-center gap-2 shadow-sm;
-  }
-
-  .btn-primary-outline {
-    @apply bg-transparent border-2 border-[#E8232A] text-[#E8232A] hover:bg-[#E8232A] hover:text-white font-semibold text-sm rounded-lg px-5 py-2.5 transition-all duration-200 active:scale-95 inline-flex items-center justify-center gap-2;
-  }
-
-  .btn-dark {
-    @apply bg-[#1C1C1C] hover:bg-[#333] text-white font-semibold text-sm rounded-lg px-5 py-2.5 transition-all duration-200 active:scale-95 inline-flex items-center justify-center gap-2 shadow-sm;
-  }
-
-  .btn-green {
-    @apply bg-[#3E9C4A] hover:bg-[#2E7A38] text-white font-semibold text-sm rounded-lg px-5 py-2.5 transition-all duration-200 active:scale-95 inline-flex items-center justify-center gap-2 shadow-sm;
-  }
-
-  /* ======= SEARCH INPUT ======= */
-  .search-input {
-    @apply bg-white border border-[#E8E0D8] text-[#1C1C1C] placeholder-[#9E9E9E] text-sm rounded-xl pl-12 pr-4 py-3 focus:outline-none focus:border-[#E8232A] focus:ring-2 focus:ring-[#E8232A]/10 transition-all duration-150 w-full shadow-sm;
-  }
-
-  /* ======= SECTION TITLE ======= */
-  .section-title {
-    @apply text-2xl font-bold text-[#1C1C1C];
-  }
-
-  /* ======= BADGE ======= */
-  .badge-green {
-    @apply bg-[#3E9C4A] text-white font-bold text-xs px-2 py-0.5 rounded-md inline-flex items-center gap-1;
-  }
-
-  .badge-red {
-    @apply bg-[#E8232A] text-white font-bold text-xs px-2 py-0.5 rounded-md;
-  }
-
-  .badge-orange {
-    @apply bg-[#FF8C00] text-white font-bold text-xs px-2 py-0.5 rounded-md;
-  }
-
-  /* ======= SCROLLBAR HIDE ======= */
-  .hide-scrollbar::-webkit-scrollbar { display: none; }
-  .hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
-
-  /* ======= WARM CARD (backward compat) ======= */
-  .warm-card {
-    @apply bg-white border border-[#E8E0D8] rounded-2xl shadow-sm transition-all duration-300;
-  }
-
-  .warm-card-hover {
-    @apply warm-card hover:shadow-md hover:-translate-y-1;
-  }
-
-  /* ======= OLD BUTTONS (backward compat) ======= */
-  .btn-orange-pill {
-    @apply bg-[#E8232A] hover:bg-[#C41E24] text-white font-semibold text-sm rounded-full px-6 py-2.5 transition-all duration-200 active:scale-95 inline-flex items-center justify-center gap-2 shadow-sm;
-  }
-
-  .btn-white-pill {
-    @apply bg-white hover:bg-[#F8F3EE] text-[#1C1C1C] border border-[#E8E0D8] font-semibold text-sm rounded-full px-6 py-2.5 transition-all duration-200 active:scale-95 inline-flex items-center justify-center gap-2 shadow-sm;
-  }
-
-  .btn-orange-sm {
-    @apply bg-[#E8232A] hover:bg-[#C41E24] text-white font-bold text-[13px] rounded-xl px-4 py-2 transition-all duration-200 active:scale-95 inline-flex items-center justify-center gap-1.5 shadow-sm;
-  }
-
-  .btn-orange-square {
-    @apply w-9 h-9 bg-[#E8232A] hover:bg-[#C41E24] text-white rounded-xl flex items-center justify-center transition-all duration-200 active:scale-95;
+  .hide-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
   }
 }
 
@@ -100,10 +95,6 @@
   0% { transform: translateX(-100%); }
   100% { transform: translateX(100%); }
 }
-.animate-shimmer { animation: shimmer 1.5s infinite; }
-
-@keyframes fadeInUp {
-  from { opacity: 0; transform: translateY(20px); }
-  to { opacity: 1; transform: translateY(0); }
+.animate-shimmer {
+  animation: shimmer 1.5s infinite;
 }
-.animate-fade-in-up { animation: fadeInUp 0.5s ease-out; }
