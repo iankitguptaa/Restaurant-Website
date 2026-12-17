@@ -2,11 +2,20 @@ require('dotenv').config();
 const express = require('express');
 const cors = require('cors');
 const { connectDB, mongoose } = require('./database');
-const { User, Restaurant, FoodItem, Order } = require('./models');
+const { User, Restaurant, FoodItem } = require('./models');
+const { requestLogger } = require('./middleware/loggerMiddleware');
+const { requireDbReady } = require('./middleware/dbMiddleware');
+const { notFound, errorHandler } = require('./middleware/errorMiddleware');
+
+const authRoutes = require('./routes/authRoutes');
+const restaurantRoutes = require('./routes/restaurantRoutes');
+const menuRoutes = require('./routes/menuRoutes');
+const orderRoutes = require('./routes/orderRoutes');
 
 const app = express();
 app.use(cors());
 app.use(express.json());
+app.use(requestLogger);
 
 let seedPromise = null;
 
@@ -139,15 +148,7 @@ async function ensureDbReady() {
   await seedPromise;
 }
 
-app.use('/api', async (req, res, next) => {
-  if (req.path === '/health') return next();
-  try {
-    await ensureDbReady();
-    next();
-  } catch (err) {
-    res.status(503).json({ error: `Database unavailable: ${err.message}` });
-  }
-});
+app.use('/api', requireDbReady(ensureDbReady));
 
 app.get('/api/health', async (req, res) => {
   try {
@@ -162,158 +163,14 @@ app.get('/api/health', async (req, res) => {
   }
 });
 
-// Auth Routes
-app.post('/api/auth/register', async (req, res) => {
-  try {
-    const { name, email, password } = req.body;
-    const normalizedEmail = String(email || '').trim().toLowerCase();
-    let user = await User.findOne({ email: normalizedEmail });
-    if (user) return res.status(400).json({ error: 'User already exists' });
+// Modular API Routes
+app.use('/api/auth', authRoutes);
+app.use('/api/restaurants', restaurantRoutes);
+app.use('/api/menu', menuRoutes);
+app.use('/api/orders', orderRoutes);
 
-    user = await User.create({ name, email: normalizedEmail, password });
-    res.status(201).json({
-      id: user._id.toString(),
-      name: user.name,
-      email: user.email,
-      role: user.role,
-    });
-  } catch (err) {
-    res.status(500).json({ error: err.message });
-  }
-});
-
-app.post('/api/auth/login', async (req, res) => {
-  try {
-    const { email, password } = req.body;
-    const normalizedEmail = String(email || '').trim().toLowerCase();
-    const user = await User.findOne({ email: normalizedEmail, password });
-    if (!user) return res.status(400).json({ error: 'Invalid credentials' });
-
-    res.json({
-      id: user._id.toString(),
-      name: user.name,
-      email: user.email,
-      role: user.role,
-    });
-  } catch (err) {
-    res.status(500).json({ error: err.message });
-  }
-});
-
-// Restaurant Routes
-app.get('/api/restaurants', async (req, res) => {
-  try {
-    const [restaurants, dishes] = await Promise.all([
-      Restaurant.find({}).sort({ id: 1 }).lean(),
-      FoodItem.find({}).lean(),
-    ]);
-
-    const dishesByRestaurant = new Map();
-    for (const dish of dishes) {
-      const key = dish.restaurantId;
-      if (!dishesByRestaurant.has(key)) dishesByRestaurant.set(key, []);
-      dishesByRestaurant.get(key).push(dish);
-    }
-
-    const result = restaurants.map((r) => ({
-      ...r,
-      dishes: dishesByRestaurant.get(r.id) || [],
-    }));
-
-    res.json(result);
-  } catch (err) {
-    res.status(500).json({ error: err.message });
-  }
-});
-
-app.get('/api/restaurants/:id', async (req, res) => {
-  try {
-    const rawId = req.params.id;
-    let restaurant = null;
-
-    if (!Number.isNaN(Number(rawId))) {
-      restaurant = await Restaurant.findOne({ id: Number(rawId) }).lean();
-    }
-    if (!restaurant && mongoose.Types.ObjectId.isValid(rawId)) {
-      restaurant = await Restaurant.findById(rawId).lean();
-    }
-
-    if (!restaurant) return res.status(404).json({ error: 'Restaurant not found' });
-
-    const dishes = await FoodItem.find({ restaurantId: restaurant.id }).lean();
-    res.json({ ...restaurant, dishes });
-  } catch (err) {
-    res.status(500).json({ error: err.message });
-  }
-});
-
-// Menu Routes
-app.get('/api/menu', async (req, res) => {
-  try {
-    const [items, restaurants] = await Promise.all([
-      FoodItem.find({}).lean(),
-      Restaurant.find({}).lean(),
-    ]);
-
-    const restaurantMap = new Map(restaurants.map((r) => [r.id, r]));
-    const enriched = items.map((item) => ({
-      ...item,
-      id: item.id_string || item._id.toString(),
-      restaurant: restaurantMap.get(item.restaurantId) || null,
-    }));
-
-    res.json(enriched);
-  } catch (err) {
-    res.status(500).json({ error: err.message });
-  }
-});
-
-app.post('/api/menu', async (req, res) => {
-  try {
-    const item = await FoodItem.create(req.body);
-    const plain = item.toObject();
-    res.status(201).json({
-      ...plain,
-      id: plain.id_string || plain._id.toString(),
-    });
-  } catch (err) {
-    res.status(500).json({ error: err.message });
-  }
-});
-
-// Order Routes
-app.get('/api/orders', async (req, res) => {
-  try {
-    const { userId } = req.query;
-    const filter = userId ? { userId: String(userId) } : {};
-    const orders = await Order.find(filter).sort({ date: -1 }).lean();
-    res.json(orders);
-  } catch (err) {
-    res.status(500).json({ error: err.message });
-  }
-});
-
-app.post('/api/orders', async (req, res) => {
-  try {
-    const { userId, total, items } = req.body;
-    const parsedItems = Array.isArray(items)
-      ? items
-      : typeof items === 'string'
-      ? JSON.parse(items)
-      : [];
-
-    const order = await Order.create({
-      order_id: `ORD-${Date.now()}`,
-      total,
-      items: parsedItems,
-      userId: String(userId),
-    });
-
-    res.status(201).json(order.toObject());
-  } catch (err) {
-    res.status(500).json({ error: err.message });
-  }
-});
+app.use('/api', notFound);
+app.use(errorHandler);
 
 const PORT = process.env.PORT || 5000;
 
@@ -325,7 +182,6 @@ if (!process.env.VERCEL && require.main === module) {
     })
     .catch((err) => {
       console.error('MongoDB connection error:', err.message);
-      // Start server anyway so /api/health reports status cleanly while local DB may still be starting
       app.listen(PORT, () => console.log(`Server running on port ${PORT} (waiting for MongoDB)`));
     });
 }
